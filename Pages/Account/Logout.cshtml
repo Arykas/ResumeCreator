@@ -1,0 +1,18 @@
+@page
+@model aspnetWebApp.Pages.Account.LogoutModel
+@{
+    ViewData["Title"] = "Выход";
+}
+
+<div class="auth-container">
+    <h1>Выход из аккаунта</h1>
+    <p class="auth-subtitle">Вы действительно хотите выйти?</p>
+
+    <form method="post" class="auth-form">
+        <button type="submit">Выйти</button>
+    </form>
+
+    <p class="auth-switch">
+        <a asp-page="/Index">Вернуться на главную</a>
+    </p>
+</div>

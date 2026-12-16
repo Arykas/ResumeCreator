@@ -1,0 +1,71 @@
+@page "{id:int}"
+@model ResumeModel
+
+<div class="resume-detail-page">
+    <a class="resume-back-link" asp-page="/Resumes">
+        Вернуться к каталогу
+    </a>
+
+    <article class="resume-detail-card">
+        <p class="resume-speciality">@Model.Resume!.Speciality</p>
+        <h1>@Model.Resume.Name</h1>
+        <p class="resume-course">@Model.Resume.Course</p>
+
+        <section class="resume-detail-section">
+            <h2>Контактная информация</h2>
+            <p>
+                <strong>Email:</strong>
+                @Model.Resume.Email
+            </p>
+            <p>
+                <strong>Телефон:</strong>
+                @Model.Resume.Phone
+            </p>
+            <p>
+                <strong>Дата рождения:</strong>
+                @(string.IsNullOrWhiteSpace(Model.Resume.BirthDate)
+                    ? "Не указана" : Model.Resume.BirthDate)
+            </p>
+        </section>
+
+        <section class="resume-detail-section">
+            <h2>О себе</h2>
+            @if (!string.IsNullOrWhiteSpace(Model.Resume.About))
+            {
+                <p class="resume-about">@Model.Resume.About</p>
+            }
+            else
+            {
+                <p class="resume-about-empty">Кандидат не заполнил этот раздел</p>
+            }
+        </section>
+
+        <section class="resume-detail-section">
+            <h2>Технологии и навыки</h2>
+            @if (Model.Resume.Technologies.Length > 0)
+            {
+                <div class="resume-skills">
+                    @foreach (var technology in Model.Resume.Technologies)
+                    {
+                        <span class="resume-skill">
+                            @technology
+                        </span>
+                    }
+                </div>
+            }
+            else
+            {
+                <p>Навыки не указаны</p>
+            }
+        </section>
+
+        <div class="resume-detail-actions">
+            @if (Model.CanEdit)
+            {
+                <a class="home-button" asp-page="/EditResume"
+                   asp-route-id="@Model.Resume.Id">Редактировать резюме</a>
+            }
+            <a class="home-button" asp-page="/Resumes">Вернуться к резюме</a>
+        </div>
+    </article>
+</div>

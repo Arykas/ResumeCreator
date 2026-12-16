@@ -1,0 +1,284 @@
+@page
+@model CreateResumeModel
+
+<div class="form-container">
+
+    <h1>Анкета студента</h1>
+
+    <p class="description">
+        Введите свои данные
+    </p>
+
+    <form method="post" id="create-resume-form">
+        @Html.AntiForgeryToken()
+
+        <div class="form-group">
+            <label>Имя-фамилия:</label>
+            <input type="text" name="Name" placeholder="Введите имя" required>
+        </div>
+
+        <div class="form-group">
+            <label>Номер телефона:</label>
+            <input type="tel" name="Phone" placeholder="+7" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="email" name="Email" placeholder="email@example.com" required>
+        </div>
+
+        <div class="form-group">
+            <label>Специальность:</label>
+            <div class="options-grid">
+                <label class="option">
+                    <input type="radio" name="Speciality" value="Программирование" required>
+                    Программирование
+                </label>
+                <label class="option">
+                    <input type="radio" name="Speciality" value="Веб-разработка">
+                    Веб-разработка
+                </label>
+                <label class="option">
+                    <input type="radio" name="Speciality" value="Мобильная разработка">
+                    Мобильная разработка
+                </label>
+                <label class="option">
+                    <input type="radio" name="Speciality" value="Разработка игр">
+                    Разработка игр
+                </label>
+                <label class="option">
+                    <input type="radio" name="Speciality" value="Дизайн">
+                    Дизайн
+                </label>
+                <label class="option">
+                    <input type="radio" name="Speciality" value="UX/UI-дизайн">
+                    UX/UI-дизайн
+                </label>
+                <label class="option">
+                    <input type="radio" name="Speciality" value="Маркетинг">
+                    Маркетинг
+                </label>
+                <label class="option">
+                    <input type="radio" name="Speciality" value="Аналитика данных">
+                    Аналитика данных
+                </label>
+                <label class="option">
+                    <input type="radio" name="Speciality" value="Data Science">
+                    Data Science
+                </label>
+                <label class="option">
+                    <input type="radio" name="Speciality" value="Машинное обучение">
+                    Машинное обучение
+                </label>
+                <label class="option">
+                    <input type="radio" name="Speciality" value="Тестирование (QA)">
+                    Тестирование (QA)
+                </label>
+                <label class="option">
+                    <input type="radio" name="Speciality" value="DevOps">
+                    DevOps
+                </label>
+                <label class="option">
+                    <input type="radio" name="Speciality" value="Кибербезопасность">
+                    Кибербезопасность
+                </label>
+                <label class="option">
+                    <input type="radio" name="Speciality" value="Продуктовый менеджмент">
+                    Продуктовый менеджмент
+                </label>
+                <label class="option">
+                    <input type="radio" name="Speciality" value="Инженерия">
+                    Инженерия
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="courses">Курс:</label>
+            <select name="Course" id="courses">
+                <option value="1 курс">1 курс</option>
+                <option value="2 курс">2 курс</option>
+                <option value="3 курс">3 курс</option>
+                <option value="4 курс">4 курс</option>
+                <option value="5 курс">5 курс</option>
+                <option value="Выпускник">Выпускник</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="birthDate">Дата рождения:</label>
+            <input type="date" name="BirthDate" id="birthDate" required>
+        </div>
+
+        <div class="form-group">
+            <label>Технологии:</label>
+
+            <div class="tech-groups">
+
+                <div class="tech-group">
+                    <h4 class="tech-group-title">Frontend</h4>
+                    <div class="options-grid options-grid--compact">
+                        <label class="option"><input type="checkbox" name="Technologies" value="HTML/CSS"> HTML/CSS</label>
+                        <label class="option"><input type="checkbox" name="Technologies" value="JavaScript"> JavaScript</label>
+                        <label class="option"><input type="checkbox" name="Technologies" value="TypeScript"> TypeScript</label>
+                        <label class="option"><input type="checkbox" name="Technologies" value="React"> React</label>
+                        <label class="option"><input type="checkbox" name="Technologies" value="Vue.js"> Vue.js</label>
+                        <label class="option"><input type="checkbox" name="Technologies" value="Angular"> Angular</label>
+                    </div>
+                </div>
+
+                <div class="tech-group">
+                    <h4 class="tech-group-title">Backend</h4>
+                    <div class="options-grid options-grid--compact">
+                        <label class="option"><input type="checkbox" name="Technologies" value="C#"> C#</label>
+                        <label class="option"><input type="checkbox" name="Technologies" value=".NET"> .NET</label>
+                        <label class="option"><input type="checkbox" name="Technologies" value="Java"> Java</label>
+                        <label class="option"><input type="checkbox" name="Technologies" value="Python"> Python</label>
+                        <label class="option"><input type="checkbox" name="Technologies" value="Node.js"> Node.js</label>
+                        <label class="option"><input type="checkbox" name="Technologies" value="PHP"> PHP</label>
+                    </div>
+                </div>
+
+                <div class="tech-group">
+                    <h4 class="tech-group-title">Мобильная разработка</h4>
+                    <div class="options-grid options-grid--compact">
+                        <label class="option"><input type="checkbox" name="Technologies" value="Kotlin"> Kotlin</label>
+                        <label class="option"><input type="checkbox" name="Technologies" value="Swift"> Swift</label>
+                        <label class="option"><input type="checkbox" name="Technologies" value="Flutter"> Flutter</label>
+                    </div>
+                </div>
+
+                <div class="tech-group">
+                    <h4 class="tech-group-title">Базы данных</h4>
+                    <div class="options-grid options-grid--compact">
+                        <label class="option"><input type="checkbox" name="Technologies" value="SQL"> SQL</label>
+                        <label class="option"><input type="checkbox" name="Technologies" value="PostgreSQL"> PostgreSQL</label>
+                        <label class="option"><input type="checkbox" name="Technologies" value="MySQL"> MySQL</label>
+                        <label class="option"><input type="checkbox" name="Technologies" value="MongoDB"> MongoDB</label>
+                    </div>
+                </div>
+
+                <div class="tech-group">
+                    <h4 class="tech-group-title">DevOps и инструменты</h4>
+                    <div class="options-grid options-grid--compact">
+                        <label class="option"><input type="checkbox" name="Technologies" value="Git"> Git</label>
+                        <label class="option"><input type="checkbox" name="Technologies" value="Docker"> Docker</label>
+                        <label class="option"><input type="checkbox" name="Technologies" value="Linux"> Linux</label>
+                    </div>
+                </div>
+
+                <div class="tech-group">
+                    <h4 class="tech-group-title">Дизайн</h4>
+                    <div class="options-grid options-grid--compact">
+                        <label class="option"><input type="checkbox" name="Technologies" value="Figma"> Figma</label>
+                        <label class="option"><input type="checkbox" name="Technologies" value="Photoshop"> Photoshop</label>
+                        <label class="option"><input type="checkbox" name="Technologies" value="Illustrator"> Illustrator</label>
+                    </div>
+                </div>
+
+                <div class="tech-group">
+                    <h4 class="tech-group-title">Data / ML</h4>
+                    <div class="options-grid options-grid--compact">
+                        <label class="option"><input type="checkbox" name="Technologies" value="Pandas"> Pandas</label>
+                        <label class="option"><input type="checkbox" name="Technologies" value="TensorFlow"> TensorFlow</label>
+                        <label class="option"><input type="checkbox" name="Technologies" value="PyTorch"> PyTorch</label>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="about">О себе вкратце:</label>
+            <textarea id="about" name="About" rows="3" maxlength="300"
+                      placeholder="Например: Студент 2 курса, увлечён веб-разработкой, ищу стажировку"></textarea>
+            <small class="field-hint">Не более 300 символов — коротко о себе и целях</small>
+        </div>
+
+        <button class="form-button" type="submit">
+            Отправить
+        </button>
+        <button class="clear-button" type="reset">Очистить</button>
+    </form>
+
+    <div id="status" class="status"></div>
+
+    @* КАРТОЧКА ПОСЛЕДНЕГО ДОБАВЛЕННОГО СТУДЕНТА *@
+    <div id="result" class="student-card">
+        <div class="student-card-header">
+            <h2>Анкета отправлена</h2>
+            <p>Данные студента</p>
+        </div>
+        <div class="student-info">
+            <div class="info-item"><span>Имя</span><strong id="result-name"></strong></div>
+            <div class="info-item"><span>Телефон</span><strong id="result-phone"></strong></div>
+            <div class="info-item"><span>Email</span><strong id="result-email"></strong></div>
+            <div class="info-item"><span>Специальность</span><strong id="result-speciality"></strong></div>
+            <div class="info-item"><span>Курс</span><strong id="result-course"></strong></div>
+            <div class="info-item"><span>Дата рождения</span><strong id="result-birthdate"></strong></div>
+            <div class="info-item"><span>Технологии</span><strong id="result-technologies"></strong></div>
+            <div class="info-item"><span>О себе</span><strong id="result-about"></strong></div>
+        </div>
+    </div>
+
+    @if (Model.Message != null)
+    {
+        <div class="result">
+            <h3>Данные анкеты:</h3>
+            <p style="white-space: pre-line;">@Model.Message</p>
+        </div>
+    }
+</div>
+
+<script>
+    const form = document.getElementById("create-resume-form");
+    const button = form.querySelector("button[type='submit']");
+    const status = document.querySelector("#status");
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        button.textContent = "Отправка...";
+        button.disabled = true;
+
+        const formData = new FormData(form);
+
+        try {
+            const response = await fetch("", {
+                method: "POST",
+                body: formData
+            });
+
+            if (!response.ok) throw new Error("Ошибка сервера");
+
+            const data = await response.json();
+            console.log(data);
+            await new Promise(resolve => setTimeout(resolve, 1500));
+
+            document.querySelector("#result-name").textContent = data.name;
+            document.querySelector("#result-phone").textContent = data.phone;
+            document.querySelector("#result-email").textContent = data.email;
+            document.querySelector("#result-speciality").textContent = data.speciality;
+            document.querySelector("#result-course").textContent = data.course;
+            document.querySelector("#result-birthdate").textContent = data.birthDate;
+            document.querySelector("#result-technologies").textContent = data.technologies;
+            document.querySelector("#result-about").textContent = data.about || "—";
+
+            document.querySelector("#result").style.display = "block";
+            status.textContent = "Анкета успешно отправлена";
+
+            form.reset();
+        } catch (error) {
+            console.error(error);
+            status.textContent = "Не удалось отправить анкету";
+        } finally {
+            button.disabled = false;
+            button.textContent = "Отправить";
+        }
+    });
+
+    form.addEventListener("reset", function () {
+        document.querySelector('#result').style.display = 'none';
+        document.querySelector('#status').textContent = '';
+    });
+</script>

@@ -1,0 +1,11 @@
+@page
+@model aspnetWebApp.Pages.Account.AccessDeniedModel
+@{
+    ViewData["Title"] = "Доступ запрещён";
+}
+
+<div class="auth-container">
+    <h1>Доступ запрещён</h1>
+    <p class="auth-subtitle">У вас недостаточно прав для просмотра этой страницы.</p>
+    <p class="auth-switch"><a asp-page="/Index">Вернуться на главную</a></p>
+</div>

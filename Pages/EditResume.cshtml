@@ -1,0 +1,81 @@
+@page "/EditResume/{id}"
+@model EditResumeModel
+
+<div class="resume-detail-page">
+    <a class="resume-back-link" asp-page="/Resume" asp-route-id="@Model.Resume.Id">
+        Назад к резюме
+    </a>
+
+    <div class="resume-detail-card">
+        <h1>Редактирование резюме</h1>
+        <p>Измени информацию и сохрани новые данные</p>
+
+        <form method="post" class="edit-resume-form">
+            <input type="hidden" asp-for="Resume.Id">
+
+            <div class="edit-field">
+                <label asp-for="Resume.Name">Имя и фамилия</label>
+                <input asp-for="Resume.Name" required>
+            </div>
+
+            <div class="edit-field">
+                <label asp-for="Resume.Phone">Телефон</label>
+                <input asp-for="Resume.Phone">
+            </div>
+
+            <div class="edit-field">
+                <label asp-for="Resume.Email">Email</label>
+                <input asp-for="Resume.Email" type="email">
+            </div>
+
+            <div class="edit-field">
+                <label asp-for="Resume.Speciality">Специальность</label>
+                <select asp-for="Resume.Speciality" required>
+                    <option value="">Выбери специальность</option>
+                    <option value="Программирование">Программирование</option>
+                    <option value="Веб-разработка">Веб-разработка</option>
+                    <option value="Мобильная разработка">Мобильная разработка</option>
+                    <option value="Разработка игр">Разработка игр</option>
+                    <option value="Дизайн">Дизайн</option>
+                    <option value="UX/UI-дизайн">UX/UI-дизайн</option>
+                    <option value="Маркетинг">Маркетинг</option>
+                    <option value="Аналитика данных">Аналитика данных</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Машинное обучение">Машинное обучение</option>
+                    <option value="Тестирование (QA)">Тестирование (QA)</option>
+                    <option value="DevOps">DevOps</option>
+                    <option value="Кибербезопасность">Кибербезопасность</option>
+                    <option value="Продуктовый менеджмент">Продуктовый менеджмент</option>
+                    <option value="Инженерия">Инженерия</option>
+                </select>
+            </div>
+
+            <div class="edit-field">
+                <label asp-for="Resume.Course">Курс</label>
+                <input asp-for="Resume.Course">
+            </div>
+
+            <div class="edit-field">
+                <label asp-for="Resume.BirthDate">Дата рождения</label>
+                <input asp-for="Resume.BirthDate" type="text">
+            </div>
+
+            <div class="edit-field">
+                <label asp-for="TechnologiesText">Технологии через пробел</label>
+                <input asp-for="TechnologiesText">
+                <small>Например: HTML/CSS JavaScript C# Python</small>
+            </div>
+
+            <div class="edit-field">
+                <label asp-for="Resume.About">О себе вкратце</label>
+                <textarea asp-for="Resume.About" rows="3" maxlength="300"
+                          placeholder="Коротко о себе и целях"></textarea>
+                <small>Не более 300 символов</small>
+            </div>
+
+            <button type="submit" class="home-button">
+                Сохранить изменения
+            </button>
+        </form>
+    </div>
+</div>

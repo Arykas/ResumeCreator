@@ -1,0 +1,179 @@
+﻿@page
+@model PrivacyModel
+
+@{
+    ViewData["Title"] = "Политика конфиденциальности";
+}
+
+<div class="home-page privacy-page">
+
+    <section class="home-hero privacy-hero">
+        <p class="home-label">COLLEGEJOB</p>
+        <h1>Политика конфиденциальности</h1>
+        <p class="home-description">
+            Мы уважаем вашу приватность и собираем только те данные,
+            которые нужны для работы платформы. Ниже — что именно
+            мы храним, зачем и как вы можете этим управлять.
+        </p>
+        <p class="privacy-updated">
+            Последнее обновление: @DateTime.Now.ToString("dd.MM.yyyy")
+        </p>
+    </section>
+
+    <section class="privacy-section">
+        <div class="privacy-section-head">
+            <span class="about-kicker">01</span>
+            <h2>Какие данные мы собираем</h2>
+        </div>
+        <ul class="privacy-list">
+            <li>
+                <strong>Учётная запись.</strong>
+                Email, имя (DisplayName), номер телефона — если вы его указали.
+                Email используется как логин и обязателен для входа.
+            </li>
+            <li>
+                <strong>Данные резюме.</strong>
+                Имя, телефон, email, специальность, курс, дата рождения
+                и список технологий. Эти поля вы заполняете добровольно
+                при создании резюме.
+            </li>
+            <li>
+                <strong>Технические данные.</strong>
+                Cookie сессии (для поддержания входа) и стандартные
+                журналы сервера: время запроса, IP, user-agent.
+            </li>
+        </ul>
+    </section>
+
+    <section class="privacy-section">
+        <div class="privacy-section-head">
+            <span class="about-kicker">02</span>
+            <h2>Зачем мы их используем</h2>
+        </div>
+        <ul class="privacy-list">
+            <li>Чтобы вы могли войти в аккаунт и управлять своими резюме.</li>
+            <li>Чтобы показывать ваши резюме в общем каталоге — только если вы их опубликовали.</li>
+            <li>Чтобы отличать владельца резюме от других пользователей и не давать чужим редактировать ваши данные.</li>
+            <li>Чтобы обеспечить безопасность: антифоржери-токены, проверка сессии, журналы ошибок.</li>
+        </ul>
+    </section>
+
+    <section class="privacy-section">
+        <div class="privacy-section-head">
+            <span class="about-kicker">03</span>
+            <h2>Кто видит ваши данные</h2>
+        </div>
+
+        <div class="about-grid">
+            <article class="about-card">
+                <div class="about-card-icon">👤</div>
+                <h3>Владелец аккаунта</h3>
+                <p>
+                    Видит все свои резюме в разделе «Мои резюме» —
+                    включая контакты, которые вы указали.
+                </p>
+            </article>
+
+            <article class="about-card">
+                <div class="about-card-icon">🌐</div>
+                <h3>Посетители каталога</h3>
+                <p>
+                    Видят только то, что вы указали в анкете:
+                    имя, специальность, курс, контакты и технологии.
+                </p>
+            </article>
+
+            <article class="about-card">
+                <div class="about-card-icon">🔒</div>
+                <h3>Пароль и служебные данные</h3>
+                <p>
+                    Пароль хранится в виде хеша и не виден никому —
+                    ни администратору, ни другим пользователям.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section class="privacy-section">
+        <div class="privacy-section-head">
+            <span class="about-kicker">04</span>
+            <h2>Сколько мы храним данные</h2>
+        </div>
+        <p class="about-lead">
+            Данные резюме хранятся, пока вы их не удалите или не удалите
+            всю учётную запись. Данные аккаунта — пока аккаунт существует.
+            Вы можете в любой момент:
+        </p>
+        <ul class="privacy-list">
+            <li>отредактировать резюме на странице <a asp-page="/EditResume" asp-route-id="0">редактирования</a>;</li>
+            <li>удалить любое резюме из раздела <a asp-page="/MyResumes">«Мои резюме»</a>;</li>
+            <li>изменить имя и телефон в <a asp-page="/Profile">профиле</a>.</li>
+        </ul>
+    </section>
+
+    <section class="privacy-section">
+        <div class="privacy-section-head">
+            <span class="about-kicker">05</span>
+            <h2>Cookies</h2>
+        </div>
+        <p class="about-lead">
+            Мы используем только одну техническую cookie — сессионную,
+            которую ставит ASP.NET Core Identity. Она нужна, чтобы вы
+            оставались в системе после входа. Мы не используем
+            рекламные и аналитические cookies.
+        </p>
+    </section>
+
+    <section class="privacy-section">
+        <div class="privacy-section-head">
+            <span class="about-kicker">06</span>
+            <h2>Безопасность</h2>
+        </div>
+        <p class="about-lead">
+            Пароли хранятся в хешированном виде через ASP.NET Identity.
+            Все POST-запросы защищены antiforgery-токеном.
+            Доступ к редактированию и удалению резюме проверяется
+            по <code>UserId</code> — чужой пользователь не сможет
+            изменить ваши данные, даже зная <code>id</code> резюме.
+        </p>
+    </section>
+
+    <section class="privacy-section">
+        <div class="privacy-section-head">
+            <span class="about-kicker">07</span>
+            <h2>Ваши права</h2>
+        </div>
+        <ul class="privacy-list">
+            <li>Запросить копию данных, которые мы храним о вас.</li>
+            <li>Исправить неточные данные в профиле или резюме.</li>
+            <li>Удалить резюме или всю учётную запись.</li>
+            <li>Задать вопрос о приватности — через контакты ниже.</li>
+        </ul>
+    </section>
+
+    <section class="privacy-section">
+        <div class="privacy-section-head">
+            <span class="about-kicker">08</span>
+            <h2>Контакты</h2>
+        </div>
+        <p class="about-lead">
+            Если у вас есть вопросы о том, как мы обрабатываем данные,
+            напишите нам: <a href="mailto:privacy@collegejob.local">privacy@collegejob.local</a>
+        </p>
+    </section>
+
+    <section class="about-cta">
+        <h2>Есть вопрос?</h2>
+        <p>
+            Если что-то в политике осталось непонятным — вернитесь
+            к разделу «О проекте» или напишите нам.
+        </p>
+        <div class="home-actions">
+            <a class="home-button" asp-page="/About">О проекте</a>
+            <a class="home-button home-button-secondary" asp-page="/Index">
+                На главную
+            </a>
+        </div>
+    </section>
+
+</div>

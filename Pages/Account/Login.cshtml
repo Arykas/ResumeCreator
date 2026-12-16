@@ -1,0 +1,42 @@
+@page
+@model aspnetWebApp.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Вход";
+}
+
+<div class="auth-container">
+    <h1>Вход</h1>
+    <p class="auth-subtitle">Войдите, чтобы управлять своими резюме</p>
+
+    <form method="post" class="auth-form">
+        <input type="hidden" asp-for="ReturnUrl" />
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div>
+            <label asp-for="Input.Email">Email</label>
+            <input asp-for="Input.Email" type="email" placeholder="email@example.com" />
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+
+        <div>
+            <label asp-for="Input.Password">Пароль</label>
+            <input asp-for="Input.Password" type="password" placeholder="Ваш пароль" />
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+        </div>
+
+        <div class="auth-remember">
+            <input asp-for="Input.RememberMe" type="checkbox" id="rememberMe" />
+            <label for="rememberMe">Запомнить меня</label>
+        </div>
+
+        <button type="submit">Войти</button>
+    </form>
+
+    <p class="auth-switch">
+        Нет аккаунта? <a asp-page="/Account/Register">Зарегистрироваться</a>
+    </p>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

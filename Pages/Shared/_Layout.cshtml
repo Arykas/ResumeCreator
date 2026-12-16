@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CollegeJob</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/aspnetWebApp.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-container">
+            <a class="site-logo" asp-page="/Index">
+                College<span>Job</span>
+            </a>
+
+            <nav class="site-nav">
+                <a asp-page="/Index">Главная</a>
+                <a asp-page="/Resumes">Резюме</a>
+                <a asp-page="/About">О проекте</a>
+
+                <partial name="_LoginPartial" />
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        @RenderBody()
+    </main>
+
+    <<footer class="site-footer">
+    <div class="footer-container">
+        <a class="footer-logo" asp-page="/Index">
+            College<span>Job</span>
+        </a>
+
+        <p>
+            Платформа для публикации студенческих резюме
+            и поиска молодых специалистов.
+        </p>
+
+        <div class="footer-links">
+            <a asp-page="/About">О проекте</a>
+            <a asp-page="/Privacy">Политика конфиденциальности</a>
+        </div>
+
+        <p class="footer-copy">
+            &copy; @DateTime.Now.Year CollegeJob. Все права защищены.
+        </p>
+    </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

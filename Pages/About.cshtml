@@ -1,0 +1,172 @@
+@page
+@model AboutModel
+
+@{
+    ViewData["Title"] = "О проекте";
+}
+
+<div class="home-page about-page">
+
+    <section class="home-hero about-hero">
+        <p class="home-label">COLLEGEJOB</p>
+        <h1>О проекте</h1>
+        <p class="home-description">
+            CollegeJob — это платформа, где студенты публикуют свои резюме,
+            рассказывают о навыках и специальности, а работодатели
+            и наставники находят молодых специалистов для стажировок
+            и первых проектов.
+        </p>
+    </section>
+
+    <section class="about-section">
+        <div class="about-section-head">
+            <span class="about-kicker">Миссия</span>
+            <h2>Помочь студентам сделать первый шаг в карьере</h2>
+        </div>
+        <p class="about-lead">
+            Мы верим, что талант не должен теряться из-за отсутствия опыта.
+            CollegeJob даёт каждому студенту простой способ заявить о себе:
+            заполнить анкету, указать технологии и открыть дверь
+            к первой стажировке или проекту.
+        </p>
+    </section>
+
+    <section class="about-section">
+        <div class="about-section-head">
+            <span class="about-kicker">Возможности</span>
+            <h2>Что умеет платформа</h2>
+        </div>
+
+        <div class="about-grid">
+            <article class="about-card">
+                <div class="about-card-icon">📝</div>
+                <h3>Создание резюме</h3>
+                <p>
+                    Заполните анкету: имя, контакты, специальность, курс,
+                    дата рождения и технологии. Резюме сразу появляется
+                    в общем каталоге.
+                </p>
+            </article>
+
+            <article class="about-card">
+                <div class="about-card-icon">🔍</div>
+                <h3>Поиск и фильтры</h3>
+                <p>
+                    Ищите кандидатов по имени или специальности —
+                    программирование, дизайн, маркетинг. Каталог
+                    обновляется мгновенно.
+                </p>
+            </article>
+
+            <article class="about-card">
+                <div class="about-card-icon">✏️</div>
+                <h3>Редактирование</h3>
+                <p>
+                    Навыки растут — обновляйте резюме в любой момент.
+                    Доступ к редактированию есть только у владельца анкеты.
+                </p>
+            </article>
+
+            <article class="about-card">
+                <div class="about-card-icon">🗂️</div>
+                <h3>Личный кабинет</h3>
+                <p>
+                    В разделе «Мои резюме» собраны все ваши анкеты.
+                    Отсюда можно открыть, изменить или удалить любую из них.
+                </p>
+            </article>
+
+            <article class="about-card">
+                <div class="about-card-icon">🔐</div>
+                <h3>Безопасность</h3>
+                <p>
+                    Регистрация и вход через ASP.NET Identity. Пароли
+                    хранятся в виде хешей, а данные привязаны
+                    к учётной записи пользователя.
+                </p>
+            </article>
+
+            <article class="about-card">
+                <div class="about-card-icon">⚡</div>
+                <h3>AJAX-взаимодействие</h3>
+                <p>
+                    Создание и удаление резюме работают без перезагрузки
+                    страницы — за счёт асинхронных запросов к серверу.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="about-section-head">
+            <span class="about-kicker">Как это работает</span>
+            <h2>Три шага до первого резюме</h2>
+        </div>
+
+        <ol class="about-steps">
+            <li>
+                <span class="about-step-num">01</span>
+                <div>
+                    <h3>Зарегистрируйтесь</h3>
+                    <p>
+                        Создайте аккаунт с email и паролем. Это займёт
+                        меньше минуты.
+                    </p>
+                </div>
+            </li>
+            <li>
+                <span class="about-step-num">02</span>
+                <div>
+                    <h3>Заполните анкету</h3>
+                    <p>
+                        Укажите имя, специальность, курс и технологии,
+                        которыми владеете.
+                    </p>
+                </div>
+            </li>
+            <li>
+                <span class="about-step-num">03</span>
+                <div>
+                    <h3>Делитесь и обновляйте</h3>
+                    <p>
+                        Резюме появится в каталоге. Возвращайтесь, чтобы
+                        добавить новые навыки или отредактировать данные.
+                    </p>
+                </div>
+            </li>
+        </ol>
+    </section>
+
+    <section class="about-section">
+        <div class="about-section-head">
+            <span class="about-kicker">Технологии</span>
+            <h2>На чём сделан проект</h2>
+        </div>
+
+        <div class="about-tech">
+            <span class="resume-skill">ASP.NET Core Razor Pages</span>
+            <span class="resume-skill">Entity Framework Core</span>
+            <span class="resume-skill">SQLite</span>
+            <span class="resume-skill">ASP.NET Identity</span>
+            <span class="resume-skill">C#</span>
+            <span class="resume-skill">HTML/CSS</span>
+            <span class="resume-skill">JavaScript</span>
+            <span class="resume-skill">Fetch API</span>
+        </div>
+    </section>
+
+    <section class="about-cta">
+        <h2>Готовы начать?</h2>
+        <p>
+            Создайте первое резюме прямо сейчас или посмотрите,
+            что уже опубликовали другие студенты.
+        </p>
+        <div class="home-actions">
+            <a class="home-button" asp-page="/CreateResume">Создать резюме</a>
+            <a class="home-button home-button-secondary" asp-page="/Resumes">
+                Смотреть каталог
+            </a>
+        </div>
+    </section>
+
+</div>

@@ -1,0 +1,17 @@
+@using Microsoft.AspNetCore.Identity
+@using aspnetWebApp.Models
+@inject SignInManager<ApplicationUser> SignInManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <a asp-page="/MyResumes">Мои резюме</a>
+    <a asp-page="/Profile">Профиль</a>
+    <form method="post" asp-page="/Account/Logout" class="logout-form">
+        <button type="submit" class="nav-link-button">Выйти</button>
+    </form>
+}
+else
+{
+    <a asp-page="/Account/Login">Войти</a>
+    <a asp-page="/Account/Register">Регистрация</a>
+}
